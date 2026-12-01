@@ -1,0 +1,773 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Jot ❤️</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Dancing+Script:wght@500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: 100svh;
+            background: linear-gradient(135deg, #ead1d8, #e2c0ca, #f3dfe3);
+            border: 2px solid #c5a77e;
+            border-radius: 24px;
+            color: #49332f;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            text-align: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: none;
+            min-height: calc(100svh - 4px);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(16px, 3svh, 26px) 20px;
+            border: none;
+            border-radius: 0;
+            background: transparent;
+            box-shadow: none;
+        }
+
+        .heart {
+            font-size: 32px;
+            margin-bottom: 13px;
+            color: #956477;
+        }
+
+        .small {
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: #936477;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(36px, 10vw, 46px);
+            color: #49332f;
+            margin: 12px 0;
+            overflow-wrap: break-word;
+        }
+
+        .message {
+            font-size: 13px;
+            line-height: 1.65;
+            color: #654b50;
+            margin: 10px 0 19px;
+        }
+
+        button {
+            border: none;
+            padding: 12px 26px;
+            border-radius: 30px;
+            background: #65434e;
+            color: #fff9fa;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            cursor: default;
+        }
+
+        .footer {
+            margin-top: 19px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 19px;
+            color: #936477;
+        }
+
+        .container {
+            animation: appear 1.5s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        body::before {
+            content: "♡";
+            position: fixed;
+            top: 12%;
+            left: 7%;
+            font-size: 30px;
+            color: #b18491;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        body::after {
+            content: "✦";
+            position: fixed;
+            bottom: 12%;
+            right: 8%;
+            font-size: 25px;
+            color: #b18491;
+            animation: float 5s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-18px);
+            }
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        @media (max-width: 380px) {
+            .container {
+                padding: 23px 16px;
+            }
+
+            .message {
+                font-size: 12px;
+            }
+        }
+
+        .cake-wrap {
+            position: relative;
+            width: 100%;
+            max-width: 220px;
+            margin: 14px auto;
+        }
+
+        .cake-wrap img {
+            width: 100%;
+            display: block;
+        }
+
+        /* Candle smoke effect */
+        #candleSmoke {
+            position: absolute;
+            left: 50%;
+            top: 18%;
+            width: 13px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(110,100,92,0.55);
+            filter: blur(4px);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        #candleSmoke::before,
+        #candleSmoke::after {
+            content: "";
+            position: absolute;
+            width: 13px;
+            height: 25px;
+            border-radius: 50%;
+            background: rgba(130,120,112,0.45);
+            filter: blur(4px);
+        }
+
+        #candleSmoke::before {
+            left: -8px;
+            top: -8px;
+        }
+
+        #candleSmoke::after {
+            left: 7px;
+            top: -15px;
+        }
+
+        #candleSmoke.show {
+            animation: smokeRise 2.5s ease-out forwards;
+        }
+
+        @keyframes smokeRise {
+            0% {
+                opacity: 0;
+                transform: translate(-50%,8px) scale(0.6);
+            }
+            35% {
+                opacity: 0.9;
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%,-55px) scale(1.5);
+            }
+        }
+
+        .next-arrow {
+            width: 42px;
+            height: 42px;
+            padding: 0;
+            margin-top: 12px;
+            border-radius: 50%;
+            background: #a66e83;
+            color: white;
+            font-size: 23px;
+            box-shadow: 0 0 12px rgba(166,110,131,0.5);
+            animation: arrowGlow 1.8s ease-in-out infinite;
+        }
+
+        @keyframes arrowGlow {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 8px rgba(166,110,131,0.4);
+            }
+            50% {
+                transform: scale(1.1);
+                box-shadow: 0 0 18px rgba(166,110,131,0.8);
+            }
+        }
+
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .photo-gallery img {
+            width: 100%;
+            height: 125px;
+            object-fit: cover;
+            border-radius: 14px;
+        }
+
+        .photo-gallery img:first-child {
+            grid-column: span 2;
+            height: 180px;
+        }
+        .letter-box {
+    width: 100%;
+    max-width: 340px;
+    min-height: 220px;
+    padding: 25px 20px;
+    margin: 15px auto;
+    background: #f8e8ec;
+    border: 1px solid #c5a77e;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(101,67,78,0.12);
+}
+.envelope {
+    position: relative;
+    width: 220px;
+    height: 145px;
+    background: #e8c4cf;
+    border: 1px solid #c5a77e;
+    border-radius: 8px;
+    margin: 25px auto;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(101,67,78,0.15);
+}
+
+.envelope::before {
+    content: "♡";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 35px;
+    color: #956477;
+}
+.letter-paper {
+    width: 90%;
+    max-width: 300px;
+    min-height: 190px;
+    padding: 22px 18px;
+    margin: 0 auto;
+    background: #fff4f5;
+    border: 1px solid #c5a77e;
+    border-radius: 10px;
+    box-shadow: 0 5px 18px rgba(101,67,78,0.15);
+    animation: letterSlide 1s ease forwards;
+}
+
+@keyframes letterSlide {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.timeline-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    width: 90%;
+    max-width: 300px;
+    margin: 20px auto;
+}
+
+.timeline-card {
+    background: #fff4f5;
+    border: 1px solid #c5a77e;
+    border-radius: 14px;
+    padding: 15px 8px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(101,67,78,0.12);
+    transition: transform 0.3s ease;
+}
+
+.timeline-card:last-child {
+    grid-column: 1 / 3;
+    width: 48%;
+    justify-self: center;
+}
+
+.timeline-card:active {
+    transform: scale(0.96);
+}
+
+.timeline-card span {
+    font-size: 25px;
+    color: #956477;
+}
+
+.timeline-card h2 {
+    font-family: 'DM Serif Display', serif;
+    color: #49332f;
+    margin: 5px 0;
+}
+
+.timeline-card p {
+    color: #654b50;
+    font-size: 12px;
+    margin: 0;
+}
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="heart">♡</div>
+        <p class="small">A little surprise for someone special</p>
+        <h1>Happy Birthday, Jot!</h1>
+        <p class="message">
+            Today is all about you.<br>
+            I have made something special for you.
+        </p>
+        <button onclick="showSurprise()">
+            Open Your Surprise ♡
+        </button>
+        <div class="footer">With love, just for you ♡</div>
+    </div>
+
+    <script>
+        let backgroundMusic;
+        function showSurprise() {
+            backgroundMusic = new Audio("./music.mp3");
+backgroundMusic.loop = true;
+backgroundMusic.volume = 0.20;
+
+backgroundMusic.play().catch(error => {
+    console.log("Music could not play:", error);
+});
+            document.querySelector(".container").innerHTML = `
+                <h1>Wait, my Bugdi... ♡</h1>
+                <p class="message">
+                    Before you explore this little surprise,
+                    I want you to know how special you are to me. ❤️
+                </p>
+                <button onclick="nextSurprise()">
+                    Continue ♡
+                </button>
+            `;
+        }
+
+        function nextSurprise() {
+            document.querySelector(".container").innerHTML = `
+                <div class="heart">♡</div>
+                <p class="small">Something from my heart</p>
+                <h1>And there's something I want you to know...</h1>
+                <p class="message">
+                    You hold a very special place in my heart.
+                    I'm grateful for every little moment,
+                    every conversation, and every memory we share.
+                    <br><br>
+                    You make my world a little brighter
+                    just by being in it. ❤️
+                </p>
+                <button onclick="fourthScreen()">
+                    Continue ♡
+                </button>
+                <div class="footer">With love, just for you ♡</div>
+            `;
+        }
+
+        function fourthScreen() {
+            document.querySelector(".container").innerHTML = `
+                <div class="heart">✦</div>
+                <p class="small">A LITTLE BIRTHDAY MAGIC</p>
+                <h1>Make a Wish, Jot!</h1>
+
+                <div class="cake-wrap">
+                    <img id="cakeImage"
+                         src="cake.png"
+                         alt="Birthday Cake for Jot"
+                         style="width:100%; max-width:220px; height:auto; margin:14px auto; border-radius:15px; display:block;">
+
+                    <span id="candleSmoke"></span>
+                </div>
+
+                <p class="message">
+                    May this year be filled with beautiful moments, endless smiles, and dreams coming true.
+                    <br><br>
+                    You deserve all the happiness in the world. ❤️
+                </p>
+
+                <button onclick="makeWish()">
+                    Make a Wish ♡
+                </button>
+
+                <div class="footer">A day as special as you are ♡</div>
+            `;
+        }
+
+        function makeWish() {
+            const cake = document.getElementById("cakeImage");
+            const smoke = document.getElementById("candleSmoke");
+            const button = document.querySelector(".container button");
+
+            cake.src = "cake-unlit.png";
+            smoke.classList.add("show");
+
+            button.disabled = true;
+            button.innerText = "Wish Made! ♡";
+
+            button.insertAdjacentHTML("afterend", `
+                <p class="message" style="margin-top:18px;">
+                    Wish Made, My Bugdi! ❤️
+                </p>
+
+                <button class="next-arrow" onclick="nextScreen()">→</button>
+            `);
+        }
+
+        function nextScreen() {
+    document.querySelector(".container").innerHTML = `
+        <div class="photo-gallery">
+            <img src="photo1.jpg" alt="Memory 1">
+            <img src="photo2.jpg" alt="Memory 2">
+            <img src="photo3.jpg" alt="Memory 3">
+            <img src="photo4.jpg" alt="Memory 4">
+            <img src="photo5.jpg" alt="Memory 5">
+            <img src="photo6.jpg" alt="Memory 6">
+        </div>
+
+        <button onclick="galleryNextScreen()">
+            Continue ♡
+        </button>
+    `;
+}
+function galleryNextScreen() {
+    document.querySelector(".container").innerHTML = `
+        <div class="heart">♡</div>
+
+        <p class="small">JUST FOR YOU ♡</p>
+
+        <h1>A Little Piece of My Heart ♡</h1>
+
+        <div style="font-size:90px; margin:20px 0;">
+            💌
+        </div>
+
+        <p class="message">
+            I've written something from my heart for you.
+        </p>
+
+        <button onclick="openLetter()">
+            Open Letter ♡
+        </button>
+    `;
+}
+
+function openLetter() {
+    document.querySelector(".container").innerHTML = `
+        <div class="heart">♡</div>
+
+        <p class="small">SOMETHING FROM ME</p>
+
+        <h1>A Letter for My Jot ❤️</h1>
+
+        <div class="envelope" onclick="revealLetter()">
+        </div>
+
+        <p class="message">
+            Tap the envelope to open your letter ♡
+        </p>
+    `;
+}
+
+function revealLetter() {
+    document.querySelector(".container").innerHTML = `
+        <div class="heart">♡</div>
+
+        <p class="small">FROM THE BOTTOM OF MY HEART</p>
+
+        <h1>To My Favourite Person ♡</h1>
+
+        <div class="letter-paper">
+            <p class="message" style="white-space: pre-line; text-align: left;">
+
+Happy Birthday, Mere Kuchu Puchu, Mere Sohne! 🥹❤️🎂
+
+Baba Ji always bless you, meri Bugdi! 🧿❤️ Tuhada har ik supna poora hove, tuhanu zindagi vich har ik khushi mile jo tusi deserve karde o. ✨🫶🏻
+
+Ajj tuhada birthday aa te naal hi sanu vi ik saal ho gaya ik duje de naal. 🥹❤️ Bahut sohna time si eh, te eh time kade khatam na hove. ♾️ Apa ik duje da har vaari saath ditta. Bahut kujh hoya, bahut laraaiyan vi hoiyan, par kade tusi mainu samjhya te kade main tuhanu. 🥺❤️
+
+Apa es ik saal de relationship ch hi bahut kujh dekhya. Ik duje ton alag vi rehna, fer dubara ik duje naal pyaar naal gall karni, ik duje layi inna obsessed hona. 🙈❤️ Es saal vich main bahut kujh feel kita.
+
+Jadon saadi bahut gandi vaali laraai ho jaandi si, main kade-kade sochan lag jaandi si ki kite main galti taan nahi kar rahi relation ch aa ke. Par nahi! Mere layi oh pal bahut khaas si jadon main tuhade andar vi ohi darr dekhya jo mere andar aa — ik duje ton door jaan da. 🥺❤️
+
+Oh din mere layi bahut khaas si jadon main gusse ch aa gayi te main sabh kujh khatam karan da soch liya si, par tusi mainu nahi jaan ditta. Main bahut khush hoi si odo. 🥹💗
+
+I don't know kiven, par bahut zyada pyaar ho gaya tuhade naal. ❤️ Dur jaana soch ke hi darr lagda. Main kade vi ajj takk kise layi inna feel nahi kita. Je main kise nu kujh suna vi devaan ja bol vi devaan, par jadon tuhanu boldi si na, taan bas khud te gussa aunda si ki kyun bolya tu. 🥺
+
+Par jo vi si, bahut sohna time si. ❤️ Bahut vaar aun ge eho jehe time, par apa ik duje da saath kade nahi chhaddange. 🤞🏻♾️
+
+Tuhade vich meri jaan vasdi aa. ❤️ Mera sohna jeha na hove taan... 🥹 Hamesha hasde reha karo, bahut sohne lagde o. 😘 Te kade vi mere ton door na jaiyo. 🧿
+
+Apa apne viah de supne dekhe aa, yaad aa na? 🥹💍 Oh pure vi taan karne aa. Tuhadi pasand de colour de mainu suit le ke dene. 🙈❤️
+
+Thank you yaar, mere naal rehn layi, mainu kamli ji nu sambhalan layi. 🥺🫂
+
+I LOVE YOU MORE THAN EACH AND EVERYTHING, MERI LAADO! ❤️😘
+
+Hamesha hasde-vasde raho te mere naal raho. 🧿💗 Mere ton door jaan da kade sochna vi na...
+
+Once again, Happy Birthday, Meri Jaan! 🎂❤️🥳
+
+Muuuaaahhh! 😘💋❤️
+
+            </p>
+                    <button onclick="quizScreen()">Continue ♡</button>
+        </div>
+    `;
+}
+
+function quizScreen() {
+    document.querySelector(".container").innerHTML = `
+        <div class="heart">♡</div>
+        <p class="small">A JOURNEY OF US</p>
+        <h1>Our Little Timeline ♡</h1>
+
+        <p class="message">
+            There are three little chapters of our story waiting for you... Tap each one to explore. ❤️
+        </p>
+
+        <div class="timeline-cards">
+            <div class="timeline-card" onclick="pastScreen()">
+                <span>✧</span>
+                <h2>PAST</h2>
+                <p>Where it all began ♡</p>
+            </div>
+
+            <div class="timeline-card" onclick="presentScreen()">
+                <span>♡</span>
+                <h2>PRESENT</h2>
+                <p>Our little world ♡</p>
+            </div>
+
+            <div class="timeline-card" onclick="futureScreen()">
+                <span>∞</span>
+                <h2>FUTURE</h2>
+                <p>All that awaits us ♡</p>
+            </div>
+        </div>
+    `;
+}
+
+function pastScreen() {
+    document.querySelector(".container").innerHTML = `
+        <div class="heart">♡</div>
+        <p class="small">OUR BEAUTIFUL BEGINNING ♡</p>
+        <h1>10 December 2025 ❤️</h1>
+
+        <div class="letter-paper">
+            <p class="message" style="white-space: pre-line; text-align: left;">
+
+10 December 2025 jdo sada relation start hoya c.. 🥹❤️ os din mai bhut khush c.. kitte n kitte eh v khushi c k mere kol v hun mera apna hga aa.. 🫶🏻 seriously oh meri zindagi da sbh toh best day c... 🧿 c tah ni kha gi ajj v oh din mere lii bhut khass aa.. ❤️
+
+os din apa eh stry lon ch lga c.. "I'm his and He's mine".. 🥹💗 kina sohna moment c sirf eh stry lgon lii mai pgl har ik bnde nu hide krn lii lgi c 100+ bndya hide krke fr mai oh stry lgai c kuo k tuhi v tah back mention krna c oh close frnd stry toh hona ni c... 😂❤️
+
+fr apna oh sara sara din te puri raat ik duje nal glla krde rehna.. kuj pta ni lgda hunda c tym da.. svere 5vje jaa k kitte sona hunda c.. 🌙🥹 apa odo v ehi kehnde rehnde hunde c hun apne kol glla ne kuo k hle nva nva aa fr sanu glla hi ni milya krniya krn nu.. 🙈❤️ eda hi bs din lngde rhe.. mera har tym bs khush hona.. mn hi mn bs khushi hundi rehna.. khud nu mirror ch dekh k ehna khush hundi c... control krna pnda c kitte koi dekh hi na lye minu... 😂💗
+
+eda hi krde krde fr apa 15 December 2025 nu jdo apa pli var milde as a couple.. 🥹❤️ mai tah kuj din pla hi tyari krni suru krti c.. mai eh lva gi oh lva gi... te fr jidn miln da tym aya eni nervous c.. 🙈 tuhanu duro dekh kuj hon lg gya c minu.. oh pli jo handshake kita c aye hye kyy btt... 🥹🫶🏻 best feeling... oh din ehna sohna c te ehni jldi nikl gya os din tuhade toh dur jan nu mn hi ni kr reha c.. pr ki krde jana tah pna c.. pr bhut sohna din c oh... ❤️
+
+fr es toh v khass jo tusi mera birthday bnaya oh ehni sohni wish.. mera zindagi da oh best bday c... 🎂💗
+
+jdo apa 15 January 2026 nu mile tusi minu oh bangles gift kitiya... 🥹💝 sadi pli hug.. oh first kiss... ❤️ seriously bhut sohna te khass din c... oh din minu eve lgde c jive rabh di mrji c... jo pishe kuj saal mai ehne bure dekhe c ohna da fal minu milya... minu lgn lg gya c k rab ne milaya sanu... 🧿❤️ hun oh pal words ch tah explain ni hoo skde.. pr jo v c mere lii bhut unexpected c... 🥺
+
+mai ehi kha gi mai bhut khush kismat aa jo rabh ne minu tuhade nal milaya... 💗 mera ajj v tusi oo te kal v... nah minu koi hor chahida hun... ❤️
+
+ehna kuj aa na ki boln te ava te kde khtm ni hona... mai bs ehi kehna chahu gi...
+
+"No words will ever be enough to explain how special you are to me." 🥹❤️
+
+I LOVE YOU SO MUCH MERI BUGDI! 😘🧿💗
+
+            </p>
+        </div>
+
+        <button onclick="quizScreen()">
+            Back to Our Timeline ♡
+        </button>
+    `;
+}
+
+function presentScreen() {
+    document.querySelector(".container").innerHTML = `
+        <div class="heart">♡</div>
+        <p class="small">OUR PRESENT MOMENTS ❤️</p>
+        <h1>Some Feelings I Couldn't Say... ♡</h1>
+
+        <div class="letter-paper">
+            <p class="message" style="white-space: pre-line; text-align: left;">
+
+19 November 2026 ajj mai eh msg likh rhi aa.. 🥺 seriously dsa tah bhut jada azeeb feel hoo reha aa.. kuo prso jo sbh kuj hoya aa.. i know kuj cheeza krke tuhanu v gussa aya hou ga.. pr mai v apna puri try kita.. continously sort krn di koshis kiti aa.. jdo k mere andr v bhut kuj aa jo minu andr hi andr khaye ja reha aa.. 💔
+
+pr tusi minu ignore te ignore kri ja rhe c mere nal gal na krna tah minu ehi shi lga te mai bol dita k ajj toh bdh mai na kde msg kra gi na kde call kra ge.. minu pta os tym mai kive oh sbh bolya.. pr jot kafi tym toh bs continuosly kise 3rd person krke apne vich ldai hundi aa.. mai sundi aa hmesha te tusi oh 3je bnde nu priority dinde oo.. mai inder vri v glla sunn k khud guilt ch reh k fr normal hoo gyi.. avu vri v mai suniya fr normal hoo gyi.. kuj kudiya ayia tah v shi hoo gyi.. pr yr kini var... shyd es var hoo jndi.. pr tusi behave change krta.. tusi minu smjna sort krna shi ni smjya te dur rehna jruri smjya.. 💭
+
+mai keh jrur deni sbh khtm.. but thonu schi lgda mai khtm krke khush rhu.. hle v mere toh ni reha ja reha.. ajj Men's Day aa mai thonu wish krna chondi mere toh control ni hoo reha.. pr bs reh rhi aa.. ajj 1 week hoo chlya mai khul k gal ni kr pa rhi.. mere face te oh smile ni aa rhi.. jo tuhade nal reh k aundi aa... 🥺
+
+minu dar lgn lg gya k mai thode aga roo v ni skdi jdo tusi minu keha c k bchya vngu adingan beh jndi aa.. ki mai apniya feelings apne emotions tuhade aga v show ni kr skdi.. minu dar aa j ajj tusi mere lii stand ni lende.. In future ki tusi loo ge.. minu hor kise kudi toh ehna v ni aa.. oh cheez mai mndi aa tusi kise nu kive kho ge minu msg cll na kr.. pr jais nu bol skde oo ohne tuhanu ik tym te kise lii shdya c hurt kita c.. tusi bol skde mai tere nal gal ni krna chonda minu msg cll na krya kr.. nah dso kise nu tusi mere bare pr ehna tah kr skde c.. pr nae tusi mere toh dur hona jruri smjya... 💔
+
+par minu ajj v hope aa sbh shi hou.. apa alag ni hoo skde... tusi minu ehna pyar krde oo.. tusi keha c tu ja k dikha kive jndi aa.. ajj fr kuo dur kr rhe oo minu.. j tusi ni na tah koi v ni... mera jot mera c te hmesha mera hi rhu... meri bugdi I MISS YOU SO MUCH... 🥹❤️
+
+Hope krdi aa jdo tusi eh msg pdho odo tak sbh thik hoo gya hove.. baki jo rabh nu mnjoor... mai ajj v thonu pyar krdi te hmesha krdi rhu chahe kuj v hoo jaye... ah chotiya chotiya cheeza sanu alag ni kr skdiya... bs tuhanu smjn di jrurat aa... ❤️
+
+I LOVE YOU MERE KUCHU PUCHU...... 💗
+
+SORRY..... MUUUAAAHHH 😘
+
+            </p>
+        </div>
+
+        <button onclick="quizScreen()">
+            Back to Our Timeline ♡
+        </button>
+    `;
+}
+
+function futureScreen() {
+    document.querySelector(".container").innerHTML = `
+        <div class="heart">♡</div>
+        <p class="small">OUR TOMORROW ♡</p>
+        <h1>Everything I Wish for Us ♾️</h1>
+
+        <div class="letter-paper">
+            <p class="message" style="white-space: pre-line; text-align: left;">
+
+Future v sada tahi bnu j apa apna present sort rhka ge.. 🥹❤️
+
+but fr v mere bhut supne ne apne future nu le k jive ki mera sbh toh vdha supna.. Sada Viah.. 💍❤️ oh Guru ghar 4 lawa jo mai tuhade nal lena choni aa.. apni family da part bnona chondi aa.. mera ghar da iko ik jwai mera jot.. 🥹 kina sohna tym hou sada viah hou..
+
+hmesha apa ik duje nu smjiye... ikathe ghumna bina kise dar toh... mai apni har ik choti toh choti khushi tuhade nal celebrate krna chondi aa.. apne birthday har ik festival tuhade nal celebrate krna chondi aa.. 💗
+
+life ch kde v koi v problem aye apa ik duje bina kise dar de dsiye te mil k ohna problems nu solve kriye.. kde v koi misunderstanding hoye tah gal krke ohnu shi kriye... jo cheeza sade present ch sadiya gltiya krke khrab hoo jndiya... in future kde na hon... 🧿
+
+sada pyar ik duje lii ehna hove ki sade lii koi v gal os pyar toh vdi na hove... sada pyar ehna strong bn jaye ki kde koi 3ja bnda na ske na kde sada rishta khrab kr ske... ❤️
+
+mai apni zindagi da har ik pal tuhade nal dekhdi aa... tuhade toh bina sbh adhura aa... sade dona de dila ch ik duje toh dur jan da dar hona chahida... ehne obsessed ho jaiye ik duje nu le k... 🥹
+
+jina jada bola ohna thora aa... pr mai ik gal jrur kha gi...
+
+Minu koi perfect future ni chahida, minu bs eda da future chahida jithe asi ik-duje nu smjiye, ik-duje da sath dyiye te har mushkil nu mil ke face kariye...
+
+bs ik-duje de nal rhiye..... ❤️
+
+I LOVE YOU SO SO SO MUCH MERE SOHNE... 😘💗
+
+MUUUAAAHHH 💋
+
+            </p>
+        </div>
+
+        <button onclick="finalScreen()">
+    Continue ♡
+</button>
+    `;
+}
+
+
+function finalScreen() {
+    document.querySelector(".container").innerHTML = `
+        <div class="heart" style="margin-bottom:12px;">♡</div>
+
+        <h1 style="margin:10px 0 22px;">
+            One Last Thing... ♡
+        </h1>
+
+        <p class="message" style="margin:0 auto 28px; max-width:650px;">
+            No matter how many pages this little surprise has,
+            my favourite part will always be having you in my life. 🥹 💗
+        </p>
+        <button onclick="birthdayFinalScreen()">
+    Continue ♡
+</button>
+    `;
+}
+
+
+function birthdayFinalScreen() {
+    document.querySelector(".container").innerHTML = `
+        <div class="heart">♡</div>
+
+        <h1 style="font-size:24px; margin:10px 0 22px;">
+            ONCE AGAIN HAPPIEST BIRTHDAY, Meri laado! 🎂
+        </h1>
+
+        <p class="message">
+            May your life always be filled with happiness,
+            love and everything your heart wishes for.
+            Keep smiling, meri Bugdi! 💗
+        </p>
+
+        <p class="message" style="font-style:italic; font-weight:600;">
+            LOTS OF LOVE & MUUUAAAH! 😘
+        </p>
+
+        <button onclick="location.reload()">
+    ↻ Replay Surprise
+</button>
+
+<div class="footer">
+    — Smile ♡
+</div>
+    `;
+}
+
+ </script>
+
+</body>
+</html>
